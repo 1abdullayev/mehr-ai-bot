@@ -7,9 +7,7 @@
 <title>Mehr AI bot — Hologram</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 :root {
   --cyan: #00eaff;
@@ -71,8 +69,6 @@ body::before {
   text-align: center;
 }
 
-/* HEADER */
-
 .top-label {
   display: inline-block;
   padding: 9px 18px;
@@ -85,8 +81,6 @@ body::before {
   margin-bottom: 5px;
   box-shadow: 0 0 20px #00eaff22;
 }
-
-/* HOLOGRAM ROBOT */
 
 .robot-area {
   height: 330px;
@@ -234,8 +228,6 @@ body::before {
   50% { transform: translateY(-15px); }
 }
 
-/* TEXT */
-
 h1 {
   margin: 0;
   font-size: clamp(38px, 7vw, 58px);
@@ -262,8 +254,6 @@ h1 {
   margin-right: 9px;
   text-shadow: 0 0 12px #54ffc4;
 }
-
-/* CHAT */
 
 #chat {
   text-align: left;
@@ -296,6 +286,19 @@ h1 {
   line-height: 1.8;
   font-size: 15px;
   box-shadow: inset 0 0 20px #168bff0c;
+}
+
+#imageResult {
+  margin-top: 15px;
+  text-align: center;
+}
+
+#imageResult img {
+  max-width: 100%;
+  max-height: 500px;
+  border-radius: 18px;
+  border: 1px solid #00eaff;
+  box-shadow: 0 0 25px #00eaff55;
 }
 
 .input-row {
@@ -396,6 +399,11 @@ button:disabled {
   <section id="chat">
     <div class="chat-heading">✦ MEHR AI CHAT</div>
 
+    <div id="answer">
+      Assalomu alaykum! Men Mehr AI botman.
+      Sizga qanday yordam bera olaman?
+    </div>
+
     <div id="imageResult"></div>
 
     <div class="input-row">
@@ -421,18 +429,31 @@ async function sendMessage() {
   const input = document.getElementById("message");
   const answer = document.getElementById("answer");
   const button = document.getElementById("send");
+  const imageResult = document.getElementById("imageResult");
   const message = input.value.trim();
 
   if (!message) return;
 
-  answer.textContent = "Mehr AI bot o‘ylayapti... ✨";
   button.disabled = true;
+  answer.textContent = "Mehr AI bot o‘ylayapti... ✨";
+  imageResult.replaceChildren();
 
   try {
-    const response = await fetch("/api/chat", {
+    const wantsImage =
+      /rasm|surat|chiz|tasvir|picture|image|draw/i.test(message);
+
+    const endpoint = wantsImage
+      ? "/api/generate-image"
+      : "/api/chat";
+
+    const body = wantsImage
+      ? { prompt: message }
+      : { message };
+
+    const response = await fetch(endpoint, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ message })
+      body: JSON.stringify(body)
     });
 
     const data = await response.json();
@@ -441,7 +462,20 @@ async function sendMessage() {
       throw new Error(data.error || "Xatolik yuz berdi.");
     }
 
-    answer.textContent = data.reply;
+    if (wantsImage) {
+      if (!data.image) {
+        throw new Error("Rasm qaytmadi. Qayta urinib ko‘ring.");
+      }
+
+      const img = document.createElement("img");
+      img.src = `data:${data.mimeType || "image/png"};base64,${data.image}`;
+      img.alt = "Mehr AI yaratgan rasm";
+      imageResult.appendChild(img);
+      answer.textContent = "Mana, siz so‘ragan rasm! 🎨";
+    } else {
+      answer.textContent = data.reply || "Javob kelmadi.";
+    }
+
     input.value = "";
 
   } catch (error) {
