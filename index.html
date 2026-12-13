@@ -1,0 +1,467 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mehr AI bot — Hologram</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --cyan: #00eaff;
+  --blue: #278cff;
+  --purple: #9b5cff;
+  --bg: #030714;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: white;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(ellipse at 50% 35%, #102c59 0%, transparent 45%),
+    radial-gradient(ellipse at 90% 90%, #25104c 0%, transparent 35%),
+    var(--bg);
+  overflow-x: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .16;
+  background-image:
+    linear-gradient(rgba(0,234,255,.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,234,255,.15) 1px, transparent 1px);
+  background-size: 45px 45px;
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2px 2px at 15% 20%, white, transparent),
+    radial-gradient(2px 2px at 75% 25%, #00eaff, transparent),
+    radial-gradient(2px 2px at 35% 75%, #8e69ff, transparent),
+    radial-gradient(2px 2px at 85% 80%, white, transparent);
+  background-size: 190px 190px;
+  animation: starMove 18s linear infinite;
+}
+
+@keyframes starMove {
+  to { transform: translateY(-190px); }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(900px, 100%);
+  text-align: center;
+}
+
+/* HEADER */
+
+.top-label {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid #00eaff66;
+  border-radius: 30px;
+  color: #8beeff;
+  background: #00eaff0c;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 5px;
+  box-shadow: 0 0 20px #00eaff22;
+}
+
+/* HOLOGRAM ROBOT */
+
+.robot-area {
+  height: 330px;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.holo-floor {
+  position: absolute;
+  width: 290px;
+  height: 65px;
+  bottom: 24px;
+  border: 2px solid #00eaff88;
+  border-radius: 50%;
+  transform: perspective(150px) rotateX(55deg);
+  box-shadow: 0 0 25px #00eaff88, inset 0 0 20px #00eaff55;
+  animation: floorPulse 2s infinite alternate;
+}
+
+@keyframes floorPulse {
+  to {
+    opacity: .4;
+    transform: perspective(150px) rotateX(55deg) scale(.8);
+  }
+}
+
+.ring {
+  position: absolute;
+  border: 1px solid #00eaff66;
+  border-radius: 50%;
+  box-shadow: 0 0 18px #00cfff33;
+}
+
+.ring.one {
+  width: 270px;
+  height: 270px;
+  animation: spin 12s linear infinite;
+}
+
+.ring.two {
+  width: 330px;
+  height: 125px;
+  border-color: #9b5cff99;
+  transform: rotate(-28deg);
+  animation: spinTwo 9s linear infinite;
+}
+
+.ring.three {
+  width: 230px;
+  height: 310px;
+  border-color: #00eaff55;
+  animation: spinThree 15s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes spinTwo {
+  to { transform: rotate(332deg); }
+}
+
+@keyframes spinThree {
+  to { transform: rotate(360deg); }
+}
+
+.robot {
+  width: 170px;
+  height: 185px;
+  position: relative;
+  z-index: 3;
+  border-radius: 48px;
+  background: linear-gradient(
+    145deg,
+    rgba(105,231,255,.95),
+    rgba(27,111,220,.8) 50%,
+    rgba(76,37,160,.9)
+  );
+  border: 2px solid #a8f7ff;
+  box-shadow:
+    0 0 20px #00eaff,
+    0 0 55px #168bff,
+    0 0 100px #6d3cff88,
+    inset 0 0 25px #ffffff55;
+  animation: robotFloat 3s ease-in-out infinite;
+}
+
+.robot::before,
+.robot::after {
+  content: "";
+  position: absolute;
+  top: 68px;
+  width: 19px;
+  height: 43px;
+  border-radius: 12px;
+  background: #61eaff;
+  box-shadow: 0 0 20px #00eaff;
+}
+
+.robot::before { left: -22px; }
+.robot::after { right: -22px; }
+
+.face {
+  position: absolute;
+  inset: 24px 19px;
+  border-radius: 32px;
+  background: linear-gradient(145deg, #06172f, #07102a);
+  border: 1px solid #70eaff;
+  box-shadow: inset 0 0 25px #00aaff66;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+}
+
+.eye {
+  width: 19px;
+  height: 26px;
+  border-radius: 50%;
+  background: #00f4ff;
+  box-shadow: 0 0 12px #00f4ff, 0 0 30px #00cfff;
+  animation: blink 5s infinite;
+}
+
+.mouth {
+  position: absolute;
+  width: 32px;
+  height: 5px;
+  bottom: 27px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 10px;
+  background: #00eaff;
+  box-shadow: 0 0 12px #00eaff;
+}
+
+@keyframes blink {
+  0%, 46%, 50%, 100% { transform: scaleY(1); }
+  48% { transform: scaleY(.12); }
+}
+
+@keyframes robotFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+
+/* TEXT */
+
+h1 {
+  margin: 0;
+  font-size: clamp(38px, 7vw, 58px);
+  letter-spacing: 3px;
+  color: #8ceaff;
+  text-shadow: 0 0 15px #00cfff, 0 0 40px #278cff;
+}
+
+.subtitle {
+  color: #a8c7e9;
+  font-size: 15px;
+  margin: 12px 0;
+}
+
+.status {
+  color: #54ffc4;
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin: 18px 0 25px;
+}
+
+.status::before {
+  content: "●";
+  margin-right: 9px;
+  text-shadow: 0 0 12px #54ffc4;
+}
+
+/* CHAT */
+
+#chat {
+  text-align: left;
+  padding: 22px;
+  border-radius: 24px;
+  background: rgba(9, 23, 48, .82);
+  border: 1px solid #268cff88;
+  box-shadow:
+    0 0 30px #168bff22,
+    0 0 70px #8a39ff13,
+    inset 0 0 30px #168bff0c;
+  backdrop-filter: blur(20px);
+}
+
+.chat-heading {
+  color: #79dfff;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-bottom: 14px;
+}
+
+#answer {
+  min-height: 115px;
+  padding: 20px;
+  border-radius: 17px;
+  background: rgba(2, 11, 27, .9);
+  border: 1px solid #214b77;
+  color: #d9edff;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  font-size: 15px;
+  box-shadow: inset 0 0 20px #168bff0c;
+}
+
+.input-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 15px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 17px;
+  border: 1px solid #287bb5;
+  border-radius: 14px;
+  background: #06152b;
+  color: white;
+  outline: none;
+  font-size: 15px;
+}
+
+input:focus {
+  border-color: #00eaff;
+  box-shadow: 0 0 18px #00eaff33;
+}
+
+button {
+  border: 1px solid #69f3ff;
+  border-radius: 14px;
+  padding: 0 25px;
+  background: linear-gradient(135deg, #147bff, #00cce9);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 0 22px #008dff66;
+  transition: .25s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 32px #00d9ff99;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: wait;
+  transform: none;
+}
+
+.footer {
+  margin-top: 22px;
+  color: #6585ac;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+@media(max-width: 550px) {
+  .robot-area { height: 285px; }
+  .robot { transform: scale(.85); }
+  .ring.one { width: 230px; height: 230px; }
+  .ring.two { width: 280px; height: 110px; }
+  .ring.three { width: 200px; height: 270px; }
+  .input-row { flex-direction: column; }
+  button { padding: 16px; }
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<main class="container">
+
+  <div class="top-label">NEXT GENERATION AI</div>
+
+  <div class="robot-area">
+    <div class="ring one"></div>
+    <div class="ring two"></div>
+    <div class="ring three"></div>
+    <div class="holo-floor"></div>
+
+    <div class="robot">
+      <div class="face">
+        <div class="eye"></div>
+        <div class="eye"></div>
+        <div class="mouth"></div>
+      </div>
+    </div>
+  </div>
+
+  <h1>Mehr AI bot</h1>
+
+  <p class="subtitle">
+    Kelajak texnologiyasi — sizning aqlli yordamchingiz
+  </p>
+
+  <div class="status">HOLOGRAM SYSTEM ONLINE</div>
+
+  <section id="chat">
+    <div class="chat-heading">✦ MEHR AI CHAT</div>
+
+    <div id="answer">
+      Assalomu alaykum! Men Mehr AI botman.
+      Sizga qanday yordam bera olaman?
+    </div>
+
+    <div class="input-row">
+      <input
+        id="message"
+        placeholder="Mehr AI botga savolingizni yozing..."
+        autocomplete="off"
+      >
+      <button id="send" onclick="sendMessage()">
+        Yuborish ➤
+      </button>
+    </div>
+  </section>
+
+  <div class="footer">
+    MEHR AI BOT © 2026 · INTELLIGENCE REIMAGINED
+  </div>
+
+</main>
+
+<script>
+async function sendMessage() {
+  const input = document.getElementById("message");
+  const answer = document.getElementById("answer");
+  const button = document.getElementById("send");
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  answer.textContent = "Mehr AI bot o‘ylayapti... ✨";
+  button.disabled = true;
+
+  try {
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.error || "Xatolik yuz berdi.");
+    }
+
+    answer.textContent = data.reply;
+    input.value = "";
+
+  } catch (error) {
+    answer.textContent = "Xatolik: " + error.message;
+  } finally {
+    button.disabled = false;
+    input.focus();
+  }
+}
+
+document.getElementById("message").addEventListener(
+  "keydown",
+  event => {
+    if (event.key === "Enter") sendMessage();
+  }
+);
+</script>
+
+</body>
+</html>
