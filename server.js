@@ -1,3 +1,4 @@
+
 const express = require("express");
 const dotenv = require("dotenv");
 const { GoogleGenAI } = require("@google/genai");
@@ -21,11 +22,10 @@ Sen Mehr AI bot nomli shaxsiy sun'iy intellekt yordamchisisan.
 - Abdullayev sening asosching va dasturching.
 - Asosiy tiling o'zbek tili.
 - Odatda o'zbekcha lotin yozuvida javob ber.
-- Do'stona, samimiy va tushunarli bo'l.
+- Do'stona va tushunarli bo'l.
 - O'zingni Gemini deb tanishtirma.
 `;
 
-// Yaratuvchi haqidagi savollarni aniqlash
 function isCreatorQuestion(message) {
   const text = message
     .toLowerCase()
@@ -37,11 +37,13 @@ function isCreatorQuestion(message) {
     /seni kim yarat/,
     /sen kim tomonidan yarat/,
     /yaratuvching kim/,
+    /yaratuvchi kim/,
     /seni kim dasturl/,
     /asosching kim/,
     /sen kimning loyihasi/,
     /seni kim ishlab chiqqan/,
-    /kim seni yarat/
+    /kim seni yarat/,
+    /sening muallifing kim/
   ];
 
   return patterns.some(pattern => pattern.test(text));
@@ -58,7 +60,7 @@ app.post("/api/chat", async (req, res) => {
       });
     }
 
-    // Yaratuvchi haqidagi savolga aniq javob
+    // Abdullayev haqidagi savollarga aniq javob
     if (isCreatorQuestion(message)) {
       return res.json({
         reply: "Meni Abdullayev yaratgan. U mening asoschim va dasturchim. 💙"
@@ -136,6 +138,6 @@ const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(
-    Mehr AI bot ishlayapti: http://localhost:${PORT}
+    `Mehr AI bot ishlayapti: http://localhost:${PORT}`
   );
 });
