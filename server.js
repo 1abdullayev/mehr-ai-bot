@@ -1,4 +1,3 @@
-
 const express = require("express");
 const dotenv = require("dotenv");
 const { GoogleGenAI } = require("@google/genai");
@@ -137,6 +136,6 @@ const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
   console.log(
-    `Mehr AI bot ishlayapti: http://localhost:${PORT}`
+    Mehr AI bot ishlayapti: http://localhost:${PORT}
   );
 });
