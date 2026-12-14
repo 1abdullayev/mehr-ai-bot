@@ -6,6 +6,7 @@ const { GoogleGenAI } = require("@google/genai");
 dotenv.config();
 
 const app = express();
+
 app.use(express.json({ limit: "20mb" }));
 app.use(express.static("."));
 
@@ -17,11 +18,35 @@ const systemInstruction = `
 Sen Mehr AI bot nomli shaxsiy sun'iy intellekt yordamchisisan.
 
 - Isming Mehr AI bot.
+- Seni Abdullayev yaratgan.
+- Abdullayev sening asosching va dasturching.
 - Asosiy tiling o'zbek tili.
 - Odatda o'zbekcha lotin yozuvida javob ber.
-- Do'stona va tushunarli bo'l.
+- Do'stona, samimiy va tushunarli bo'l.
 - O'zingni Gemini deb tanishtirma.
 `;
+
+// Yaratuvchi haqidagi savollarni aniqlash
+function isCreatorQuestion(message) {
+  const text = message
+    .toLowerCase()
+    .replace(/[’‘`]/g, "'")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  const patterns = [
+    /seni kim yarat/,
+    /sen kim tomonidan yarat/,
+    /yaratuvching kim/,
+    /seni kim dasturl/,
+    /asosching kim/,
+    /sen kimning loyihasi/,
+    /seni kim ishlab chiqqan/,
+    /kim seni yarat/
+  ];
+
+  return patterns.some(pattern => pattern.test(text));
+}
 
 // Oddiy matnli suhbat
 app.post("/api/chat", async (req, res) => {
@@ -31,6 +56,13 @@ app.post("/api/chat", async (req, res) => {
     if (!message || typeof message !== "string") {
       return res.status(400).json({
         error: "Iltimos, xabar yozing."
+      });
+    }
+
+    // Yaratuvchi haqidagi savolga aniq javob
+    if (isCreatorQuestion(message)) {
+      return res.json({
+        reply: "Meni Abdullayev yaratgan. U mening asoschim va dasturchim. 💙"
       });
     }
 
@@ -48,6 +80,7 @@ app.post("/api/chat", async (req, res) => {
 
   } catch (error) {
     console.error("AI xatosi:", error.message);
+
     res.status(500).json({
       error: "Hozir javob bera olmadim."
     });
@@ -73,7 +106,8 @@ app.post("/api/generate-image", async (req, res) => {
       }
     });
 
-    const parts = response.candidates?.[0]?.content?.parts || [];
+    const parts =
+      response.candidates?.[0]?.content?.parts || [];
 
     const imagePart = parts.find(
       part => part.inlineData?.data
@@ -92,6 +126,7 @@ app.post("/api/generate-image", async (req, res) => {
 
   } catch (error) {
     console.error("Rasm yaratish xatosi:", error.message);
+
     res.status(500).json({
       error: "Rasm yaratilmadi. Model mavjudligi va API limitingizni tekshiring."
     });
